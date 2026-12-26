@@ -1,0 +1,2 @@
+# Optional, isolated local V2 test/preview only. Never required for staging.
+numpy==2.5.5

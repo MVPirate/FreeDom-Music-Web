@@ -1,0 +1,204 @@
+/* Installed-phone app frame only. The document is never a scrolling surface.
+ * The stage viewport remains the route scroller; header and dock are siblings,
+ * not part of the list that moves. Ordinary Safari and desktop are unchanged.
+ * No global touch-action or text-size-adjust rule: horizontal categories,
+ * native momentum, focus, sliders, text size and zoom-in remain available. */
+html.fd-standalone-shell-lock{
+ width:100%;height:100%;min-height:0;max-width:100%;
+ overflow:hidden;overscroll-behavior:none;
+}
+html.fd-standalone-shell-lock body.fd-standalone-shell-lock{
+ position:relative;inset:auto;box-sizing:border-box;
+ width:100%;max-width:100%;height:100%;margin:0;
+ overflow:hidden;overscroll-behavior:none;
+}
+body.fd-standalone-shell-lock #root{
+ width:100%;height:100%;max-width:100%;min-width:0;min-height:0;
+ overflow:hidden;overscroll-behavior:none;
+}
+body.fd-standalone-shell-lock .shell.shell-mobile{
+ position:relative;width:100%;max-width:100%;min-width:0;min-height:0;
+ overflow:hidden;overscroll-behavior:none;
+}
+body.fd-standalone-shell-lock .shell.shell-mobile .shell-content{
+ overflow:hidden;min-width:0;min-height:0;overscroll-behavior:none;
+}
+body.fd-standalone-shell-lock .shell.shell-mobile .fd-mobile-header{
+ flex-shrink:0;z-index:3;
+}
+body.fd-standalone-shell-lock .shell.shell-mobile:not(.mobile-home) .stage-scroll{
+ overflow-x:hidden;overflow-y:auto;min-width:0;min-height:0;overscroll-behavior:none;
+}
+body.fd-standalone-shell-lock .shell.shell-mobile.mobile-home .stage-scroll{
+ overflow:hidden;overscroll-behavior:none;
+}
+/* Secondary intentional scrollers (modal sheets, lyrics, category rails) keep
+ * their own overflow. Only stop chaining/bouncing out into the document. */
+body.fd-standalone-shell-lock .shell-mobile :is(.music-tabs,.fd-lines,.fd-menu,.fd-history,.fd-eq,.music-dialog,.wave-settings-dialog,.fd-fullbody){
+ overscroll-behavior:contain;
+}
+/* Field correction: dock fits the actual visible viewport at native scale. */
+/* Keep the document in normal layout coordinates. A fixed body can paint at
+   an offset different from its hit-test coordinates in installed WebKit. */
+html.fd-standalone-shell-lock body.fd-standalone-shell-lock{height:var(--fd-frame-height,100dvh);max-height:var(--fd-frame-height,100dvh)}
+body.fd-standalone-shell-lock .shell.shell-mobile.mobile-standalone:not(.mobile-keyboard){height:var(--fd-viewport-height,100dvh);max-height:var(--fd-viewport-height,100dvh)}
+/* Mini App reference: track header, like, and one main transport button. */
+.shell.shell-mobile.has-active-track{--fd-mini-h:64px}
+.shell.shell-mobile .fd-player:has(.fd-mobile-player-menu){
+ grid-template-columns:minmax(0,1fr) auto!important;gap:3px!important;
+ bottom:calc(var(--fd-nav-offset) + var(--fd-nav-h) + 2px);
+ padding:5px 9px 10px!important;
+ touch-action:pan-y pinch-zoom;
+}
+.shell.shell-mobile .fd-player .fd-transport button:nth-child(4){display:none!important}
+.shell.shell-mobile .fd-player .fd-transport{gap:4px}
+.shell.shell-mobile .fd-player .fd-transport button:nth-child(5){background:transparent!important}
+.shell.shell-mobile .fd-player .fd-mobile-player-menu{
+ position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;
+ inset:0 auto auto 0;overflow:hidden!important;opacity:0;pointer-events:none;clip-path:inset(50%);padding:0!important;
+}
+.shell.shell-mobile .fd-player .fd-mobile-player-menu:focus-visible{
+ width:44px!important;height:44px!important;min-width:44px!important;opacity:1;pointer-events:auto;clip-path:none;z-index:10;
+ background:#203b62;border-radius:20px;inset:5px 5px auto auto;
+}
+.shell.shell-mobile .fd-player .fd-song{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none}
+.shell.shell-mobile .fd-full .fd-large{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none}
+.shell.shell-mobile .fd-player .fd-seek{inset:auto 10px -2px;height:12px}
+.shell.shell-mobile .fd-player .fd-seek input::-webkit-slider-thumb{height:5px;width:5px;margin-top:-1.5px}
+.shell.shell-mobile .fd-player .fd-seek input::-moz-range-thumb{height:5px;width:5px}
+
+/* Wave home is independent of ordinary library playback. */
+.wave-home .wave-settings-trigger{
+ width:auto;min-width:110px;max-width:calc(100% - 28px);height:44px;min-height:44px;padding:0 15px;gap:7px;
+ border-radius:999px;font-size:13px;font-weight:650;white-space:nowrap;
+ background:rgba(15,27,45,.8);border:1px solid rgba(188,220,255,.25);
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.wave-home .wave-start-cta{
+ font-size:clamp(20px,4vw,32px);font-weight:750;line-height:1.2;padding:16px 27px;gap:12px;
+ box-shadow:0 6px 24px #0005;border-radius:999px;
+}
+.wave-home .wave-start-cta svg{width:24px;height:24px}
+@media(max-width:740px){.shell-mobile.mobile-home .wave-home .wave-start-cta{font-size:clamp(19px,6vw,27px);padding:13px 22px}}
+
+.wave-home .wave-settings-trigger{display:flex;flex-direction:row;align-items:center;justify-content:center;line-height:1;min-width:122px}
+.shell.shell-mobile .fd-player .fd-songmeta b{font-size:15px;font-weight:650}
+.shell.shell-mobile .fd-player .fd-songmeta small{font-size:12px;font-weight:500;line-height:1.2}
+.shell.shell-mobile .fd-player .fd-transport button:nth-child(5) svg{width:24px;height:24px}
+@media(max-width:355px){.shell.shell-mobile .fd-player .fd-songmeta b{font-size:13px}.shell.shell-mobile .fd-player .fd-songmeta small{font-size:11px}}
+/* Drag carousel: actual neighboring queue metadata appears under the finger.
+   Use composited transforms only; no extra audio, requests or continuous React updates. */
+.shell.shell-mobile .fd-player .fd-song{position:relative;overflow:hidden}
+.shell.shell-mobile .fd-player[data-track-swipe] .fd-song>.fd-cover,
+.shell.shell-mobile .fd-player[data-track-swipe] .fd-song>.fd-songmeta{transform:translateX(var(--fd-swipe-x,0px))}
+.fd-swipe-mini-next{display:flex;align-items:center;gap:8px;position:absolute;inset:0;min-width:0;pointer-events:none;transform:translateX(calc(var(--fd-preview-base,100%) + var(--fd-swipe-x,0px)))}
+.fd-swipe-mini-next .fd-swipe-mini-art{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;background:#193151 center/cover no-repeat;color:#a6cfff;overflow:hidden}
+.fd-swipe-mini-next .fd-swipe-mini-text{min-width:0;flex:1}
+.fd-swipe-mini-next b,.fd-swipe-mini-next small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-swipe-mini-next b{font-size:15px;line-height:1.2}.fd-swipe-mini-next small{font-size:12px;line-height:1.2;color:#b5c8dc;margin-top:3px;letter-spacing:0}
+.shell-mobile .fd-full .fd-left .fd-large[data-track-swipe]{background-image:none!important;overflow:hidden}
+.fd-swipe-art-current,.fd-swipe-art-next{position:absolute;inset:0;display:grid;place-items:center;background:#10213a center/contain no-repeat;pointer-events:none;overflow:hidden}
+.fd-swipe-art-current{transform:translateX(var(--fd-swipe-x,0px))}
+.fd-swipe-art-next{transform:translateX(calc(var(--fd-preview-base,100%) + var(--fd-swipe-x,0px)))}
+.fd-swipe-art-next span{position:absolute;inset:auto 0 0;padding:16px 10px 9px;background:linear-gradient(transparent,#07101bd9);font-size:13px;font-weight:650;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shell-mobile [data-track-swipe="settle"] :is(.fd-swipe-mini-next,.fd-cover,.fd-songmeta,.fd-swipe-art-current,.fd-swipe-art-next){transition:transform .18s cubic-bezier(.2,.8,.2,1)!important}
+@media(prefers-reduced-motion:reduce){.shell-mobile [data-track-swipe="settle"] :is(.fd-swipe-mini-next,.fd-cover,.fd-songmeta,.fd-swipe-art-current,.fd-swipe-art-next){transition:none!important}}
+
+.shell-mobile [data-track-swipe="drag"] :is(.fd-swipe-mini-next,.fd-cover,.fd-songmeta,.fd-swipe-art-current,.fd-swipe-art-next){transition:none!important}
+.fd-swipe-art-next{background-color:#1a304a;border-inline:1px solid #ffffff0f}
+.fd-swipe-art-next[data-direction="1"] span{text-align:left;padding-left:13px}
+.fd-swipe-art-next[data-direction="-1"] span{text-align:right;padding-right:13px}
+/* A deliberate downward pull dismisses the visual sheet, never the player. */
+.shell-mobile .fd-full:not(.fd-full-exiting):not(:has(.fd-lines)) .fd-fullbody,
+.shell-mobile .fd-full .fd-caption,
+.shell-mobile .fd-full .fd-left:has(.fd-large),
+.shell-mobile .fd-full .fd-large{touch-action:pinch-zoom}
+.shell-mobile .fd-full[data-dismiss-drag="drag"]:not(.fd-full-exiting){
+ animation:none;transform:translateY(var(--fd-full-drag-y,0px));opacity:var(--fd-full-drag-opacity,1);transition:none
+}
+.shell-mobile .fd-full[data-dismiss-drag="settle"]:not(.fd-full-exiting){
+ animation:none;transform:translateY(var(--fd-full-drag-y,0px));opacity:var(--fd-full-drag-opacity,1);transition:transform .19s cubic-bezier(.2,.8,.2,1),opacity .19s
+}
+.shell-mobile .fd-full[data-dismiss-drag="idle"]:not(.fd-full-exiting){animation:none;transform:none;opacity:1}
+.shell.shell-mobile.mobile-expanded:has(.fd-full:is([data-dismiss-drag="drag"],[data-dismiss-drag="settle"])) .fd-player.has-track{display:grid!important;pointer-events:none;animation:none}
+.shell-mobile.mobile-expanded:has(.fd-full:is([data-dismiss-drag="drag"],[data-dismiss-drag="settle"])) .fd-tide-nav{display:flex!important;pointer-events:none}
+.shell-mobile .fd-full.fd-full-exiting{animation:fd-mobile-full-dismiss .24s cubic-bezier(.4,0,.8,.6) both}
+@keyframes fd-mobile-full-dismiss{from{opacity:var(--fd-full-drag-opacity,1);transform:translateY(var(--fd-full-drag-y,0px))}to{opacity:0;transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.shell-mobile .fd-full.fd-full-exiting,.shell-mobile .fd-full[data-dismiss-drag]{animation:none!important;transition:none!important}}
+
+/* iOS standalone may have already reserved system space below its visual
+   viewport. Keep a small margin without counting that inset a second time. */
+.shell.shell-mobile.mobile-standalone[data-ios-dock="true"]{
+ --fd-dock-safe-bottom:max(0px,calc(var(--fd-safe-bottom) - var(--fd-reserved-bottom,0px)));
+ --fd-nav-offset:calc(2px + var(--fd-dock-safe-bottom));
+}
+.shell.shell-mobile.mobile-standalone[data-ios-dock="true"] .fd-full .fd-fullbody{padding-bottom:calc(12px + var(--fd-dock-safe-bottom))}
+.shell-mobile .fd-full .fd-transport{
+ display:grid;grid-template-columns:minmax(44px,1fr) 44px 64px 44px minmax(44px,1fr);
+ width:100%;gap:clamp(4px,2.4vw,14px);align-items:center;justify-items:center;
+}
+.shell-mobile .fd-full .fd-transport>button:nth-child(1){justify-self:start}
+.shell-mobile .fd-full .fd-transport>button:nth-child(5){justify-self:end}
+.fd-mobile-extra-actions,.fd-track-wave{display:none!important}
+.shell-mobile .fd-full .fd-mobile-extra-actions{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin-top:15px;
+}
+.shell-mobile .fd-full .fd-mobile-extra-actions button{
+ display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;width:100%;padding:5px 7px;
+ border:1px solid #d5e5fc14;border-radius:20px;background:#a5c3ee10;color:#dcecff;line-height:1;font-size:12px;
+}
+.shell-mobile .fd-full .fd-mobile-extra-actions button[aria-pressed=true]{color:#8fbdff;background:#4f9cff23;border-color:#95b9ff40}
+.shell-mobile .fd-full .fd-mobile-extra-actions button svg{width:20px;height:20px}
+.shell-mobile .fd-full button.fd-track-wave{
+ display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ width:100%;margin-top:10px;min-height:58px;padding:7px 12px;border:1px solid #cad7ec24;border-radius:19px;
+ color:#f0f5ff;background:radial-gradient(ellipse at 30% 0%,#d1e4ff37,transparent 58%),linear-gradient(145deg,#718fb43d,#1329428a);opacity:.73;
+}
+.fd-track-wave b{font-size:14px;line-height:1.2}.fd-track-wave .fd-track-wave-title{font-size:13px;font-weight:600;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fd-track-wave small{font-size:10px;color:#cad5e5;margin:0;line-height:1.2}
+@media(max-width:375px){.shell-mobile .fd-full .fd-transport{grid-template-columns:minmax(44px,1fr) 44px 58px 44px minmax(44px,1fr);gap:4px}.shell-mobile .fd-full .fd-mobile-extra-actions{margin-top:9px;gap:6px}.shell-mobile .fd-full button.fd-track-wave{margin-top:7px;min-height:52px}}
+@media(max-height:650px){.shell-mobile .fd-full .fd-mobile-extra-actions{margin-top:8px}.shell-mobile .fd-full .fd-full-seek{margin:4px 0 7px}.shell-mobile .fd-full button.fd-track-wave{margin-top:6px;min-height:49px}.shell-mobile .fd-full .fd-fullbody{gap:8px}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){.shell-mobile .fd-full .fd-right{max-height:100%;overflow-y:auto;overscroll-behavior:contain}.shell-mobile .fd-full .fd-mobile-extra-actions{margin-top:7px}.shell-mobile .fd-full button.fd-track-wave{min-height:49px}}
+
+.shell-mobile .fd-full .fd-mobile-extra-actions button{font-size:11px}
+@media(max-width:355px){.shell-mobile .fd-full .fd-mobile-extra-actions button{gap:4px;padding-inline:4px;font-size:10px}.shell-mobile .fd-full .fd-mobile-extra-actions button svg{width:17px;height:17px}}
+
+/* Track-wave teaser uses the actual Liquid Glass shader, at a small
+   independent raster budget. Its disabled state never starts playback. */
+.shell-mobile .fd-full button.fd-track-wave{
+ position:relative;isolation:isolate;overflow:hidden;opacity:1;
+ background:linear-gradient(145deg,#132844,#081427);
+}
+.fd-track-wave .fd-track-wave-art{z-index:-1;opacity:.76}
+.fd-track-wave::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#090e19a0,#090e1955,#090e19a0)}
+.fd-track-wave :is(b,span,small){position:relative;text-shadow:0 1px 5px #000b}
+.fd-track-wave small{color:#e2e8f0;letter-spacing:.03em}
+
+/* One responsive dock uses actual viewport dimensions, never device models.
+   Preserve minimum tap sizes and never position content outside WebKit. */
+@media(orientation:portrait){
+ .shell.shell-mobile.mobile-standalone{
+  --fd-nav-h:clamp(54px,calc(var(--fd-viewport-height,100dvh)*.08),66px);
+ }
+ .shell.shell-mobile.mobile-standalone.has-active-track{
+  --fd-mini-h:clamp(62px,calc(var(--fd-viewport-height,100dvh)*.08),64px);
+ }
+}
+
+/* Thin artwork-tinted edge and neutral fallback while the cover decodes. */
+.shell-mobile .fd-full button.fd-track-wave{
+ border:.5px solid var(--fd-track-wave-rim,#aab4bf);
+ background:color-mix(in srgb,var(--fd-track-wave-color,#aab4bf) 25%,#07101b);
+}
+.fd-track-wave::after{background:linear-gradient(90deg,#090e1975,#090e193e,#090e1975)}
+.shell-mobile .fd-full .fd-mobile-extra-actions button[aria-pressed=true]:not(:disabled){color:#9bc9ff;background:#348cff35;border-color:#82b5ff92}
+.fd-queue .fd-history-options button[aria-pressed=true]{color:#8fbdff;background:#4f9cff23}
+
+/* Mini App-style captured lens follows the fingertip continuously, then
+   settles on release. This surface alone owns gestures; content scrolls. */
+.shell-mobile .fd-tide-nav.dragging>a{
+ transition:none;transform:scale(calc(1 + .035 * var(--fd-tab-near,0)));
+ color:rgba(237,249,255,calc(.65 + .35 * var(--fd-tab-near,0)));
+}
+.shell-mobile .fd-tide-nav.dragging>a.active svg{color:inherit;filter:none}
+@media(prefers-reduced-motion:reduce){.shell-mobile .fd-tide-nav.dragging>a{transform:none}}

@@ -1,0 +1,37 @@
+{
+  "name": "FreeDom Music – iPhone Test",
+  "short_name": "FreeDom Test",
+  "description": "Музыкальный сервис FreeDom Music",
+  "id": "/?ios-layout=standard",
+  "scope": "/",
+  "start_url": "/?ios-layout=standard",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#090a0d",
+  "theme_color": "#090a0d",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/assets/fd-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/fd-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/fd-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "orientation": "portrait-primary"
+}

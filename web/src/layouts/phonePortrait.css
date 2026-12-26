@@ -1,0 +1,4 @@
+.fd-portrait-guard{position:fixed;inset:0;z-index:2147483640;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:radial-gradient(ellipse at 50% 20%,#193358,#090a0d 68%);color:#eaf3ff}
+.fd-portrait-icon{position:relative;display:grid;place-items:center;width:92px;height:80px;color:#8fbfff}
+.fd-portrait-icon svg+svg{position:absolute;right:0;top:3px}
+.fd-portrait-guard h2{font-size:clamp(17px,4vw,25px);margin:0}.fd-portrait-guard p{font-size:14px;color:#b9c9df;margin:0}

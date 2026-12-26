@@ -1,0 +1,42 @@
+[Unit]
+Description=FreeDom Music isolated closed web staging
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/etc/freedom-web/staging.env
+ConditionPathExists=/var/lib/freedom-web/.freedom-web-staging
+
+[Service]
+Type=simple
+User=freedom-web
+Group=freedom-web
+WorkingDirectory=/opt/freedom-web/current
+EnvironmentFile=/etc/freedom-web/staging.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/freedom-web/current/venv/bin/python -m uvicorn web_stage.staging:create_from_env --factory --host 127.0.0.1 --port 8784 --no-access-log --no-proxy-headers
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+ReadWritePaths=/var/lib/freedom-web
+UMask=0077
+MemoryHigh=512M
+MemoryMax=768M
+CPUQuota=100%
+TasksMax=64
+LimitNOFILE=4096
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=freedom-web
+
+[Install]
+WantedBy=multi-user.target

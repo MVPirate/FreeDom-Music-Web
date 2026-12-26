@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {GlassBudget,pixelBudget,frameInterval} from '../src/wave/budget.ts';
+const feed=(b,ms,n=4)=>{for(let i=0;i<n;i++)b.sample(ms)};
+test('normal 60Hz rendering stays at approved full budget',()=>{const b=new GlassBudget(4);feed(b,16,24);assert.equal(b.tier,0);assert.ok(b.fps>60)});
+test('one slow sample window does not degrade raster',()=>{const b=new GlassBudget(4);feed(b,34);assert.equal(b.tier,0)});
+test('sustained slow rendering cuts raster resolution',()=>{const b=new GlassBudget(4);feed(b,34,8);assert.equal(b.tier,1);assert.equal(pixelBudget(b.tier,false),600000)});
+test('severe sustained load lowers resolution and frame cap',()=>{const b=new GlassBudget(4);feed(b,55,16);assert.equal(b.tier,2);assert.equal(pixelBudget(b.tier,false),320000);assert.equal(frameInterval(b.tier,false),1/30)});
+test('recovery requires four fast windows and never exceeds original budget',()=>{const b=new GlassBudget(4);feed(b,35,16);feed(b,16,12);assert.equal(b.tier,2);feed(b,16,4);assert.equal(b.tier,1);feed(b,16,16);assert.equal(b.tier,0);feed(b,16,48);assert.equal(b.tier,0)});
+test('reset ignores resumed timing samples without throwing away existing tier',()=>{const b=new GlassBudget(4);feed(b,35,8);feed(b,35,4);b.reset();feed(b,35,4);assert.equal(b.tier,1)});
+test('invalid timings do not change tier',()=>{const b=new GlassBudget(4);feed(b,NaN,24);feed(b,-5,24);assert.equal(b.tier,0);assert.equal(b.fps,0)});
+test('reduced motion independent cap at all tiers',()=>{for(const t of [0,1,2]){assert.equal(pixelBudget(t,true),320000);assert.equal(frameInterval(t,true),1/15)}});

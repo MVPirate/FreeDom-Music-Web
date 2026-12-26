@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaultWavePrefs,previewV2Allowed,waveRequest} from '../src/wave/preferences.ts';
+const status={eligible:true,available:true,consent:true,synthetic:true,mode:'preview',reason:'local',fallback:null,supported:{mood:['calm','balanced','energetic'],energy:{min:-1,max:1},novelty:{min:-1,max:1},diversity:{min:-1,max:1}}};
+const prefs={...defaultWavePrefs,mode:'v2'};
+const params=(p=prefs,s=status,preview=true)=>new URLSearchParams(waveRequest(p,s,preview,'session123').split('?')[1]);
+test('V1 is default even for eligible preview',()=>assert.equal(waveRequest(defaultWavePrefs,status,true,'s'),'wave?limit=20'));
+test('production build always V1',()=>assert.equal(waveRequest(prefs,status,false,'s'),'wave?limit=20'));
+for(const key of ['eligible','available','consent','synthetic'])test('V2 requires '+key,()=>assert.equal(waveRequest(prefs,{...status,[key]:false},true,'s'),'wave?limit=20'));
+test('unavailable status defaults to V1',()=>assert.equal(previewV2Allowed(undefined,true),false));
+test('eligible preview applies session and selected mood',()=>{assert.equal(params().get('session'),'session123');assert.equal(params({...prefs,mood:'energetic'}).get('mood'),'energetic');assert.equal(params().has('energy'),false)});
+test('manual energy overrides mood alone and clamps',()=>{const p=params({...prefs,manualEnergy:true,energy:5,novelty:-3,diversity:0.6});assert.equal(p.get('energy'),'1');assert.equal(p.get('novelty'),'-1');assert.equal(p.get('diversity'),'0.6');assert.equal(p.has('mood'),false)});
+test('unsupported parameters and languages omitted',()=>{const p=params({...prefs,mood:'energetic',manualEnergy:true,language:'ru'},{...status,supported:{}});assert.deepEqual([...p.keys()],['limit','session'])});
+test('nonfinite parameter values use neutral bounded value',()=>assert.equal(params({...prefs,manualEnergy:true,energy:Infinity}).get('energy'),'0'));

@@ -1,0 +1,287 @@
+/* Stage 6 / mobile Tide. Desktop selectors and shader untouched. */
+.fd-tide-nav,.fd-mobile-header{display:none}
+.fd-player .fd-songmeta-open{display:block;max-width:100%;padding:0;text-align:left;border-radius:4px;overflow:hidden}
+.fd-player .fd-songmeta-open:hover{background:none}
+
+/* Mobile layouts are explicitly gated by Shell's media-query state, so tablet
+   and desktop controls retain their original presentation. */
+.shell.shell-mobile{
+ --fd-edge: max(14px,var(--fd-safe-left));
+ --fd-edge-right: max(14px,var(--fd-safe-right));
+ --fd-nav-h: 66px;
+ --fd-nav-offset: calc(9px + var(--fd-safe-bottom));
+ --fd-mini-h: 66px;
+ --fd-header-h: calc(58px + var(--fd-safe-top));
+ --fd-dock-space: calc(var(--fd-nav-offset) + var(--fd-nav-h) + 10px);
+ --fd-content-bottom: var(--fd-dock-space);
+ --side:0px;
+ --bar:0px;
+ position:relative;height:var(--fd-viewport-height,100dvh);max-height:var(--fd-viewport-height,100dvh);min-height:0;
+ overflow:hidden;
+}
+.shell.shell-mobile.has-active-track{
+ --fd-dock-space: calc(var(--fd-nav-offset) + var(--fd-nav-h) + var(--fd-mini-h) + 16px);
+}
+.shell.shell-mobile.mobile-profile,.shell.shell-mobile.mobile-keyboard{
+ --fd-content-bottom:0px;
+}
+.shell.shell-mobile .shell-content{
+ inset:0 var(--fd-safe-right) var(--fd-content-bottom) var(--fd-safe-left);
+ padding:0;min-height:0;display:flex;flex-direction:column;transition:none;
+}
+.shell.shell-mobile.mobile-home .shell-content{inset:0;overflow:hidden}
+.shell-mobile .fd-mobile-header{
+ display:flex;align-items:center;justify-content:space-between;flex:none;
+ height:var(--fd-header-h);min-height:var(--fd-header-h);
+ padding:var(--fd-safe-top) var(--fd-edge-right) 0 var(--fd-edge);gap:10px;
+ background:#080b13;color:#f4f8ff;box-sizing:border-box;z-index:3
+}
+.shell-mobile.mobile-home .fd-mobile-header{
+ position:absolute;inset:0 0 auto;background:linear-gradient(180deg,#04060cbb,transparent);
+}
+.shell-mobile .fd-mobile-header .brand{height:auto;min-width:0;gap:7px;padding:0;white-space:nowrap;font-size:16px;font-weight:720;letter-spacing:-.4px;color:#f1f6ff}
+.shell-mobile .fd-mobile-header .brand svg{width:26px;height:26px;flex:none}
+.shell-mobile .fd-mobile-header .brand b{color:#7ab1ff}
+.shell-mobile .fd-mobile-avatar,.shell-mobile .fd-mobile-back{
+ display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0;
+ color:#f0f7ff;border-radius:30px;text-decoration:none;touch-action:manipulation
+}
+.shell-mobile .fd-mobile-avatar .avatar{width:38px;height:38px;border:1px solid #ffffff27}
+.shell-mobile .fd-mobile-back{gap:4px;padding-right:10px;color:#b9d8fa;font-size:14px}
+.shell-mobile .fd-mobile-header :focus-visible,.shell-mobile .fd-tide-nav :focus-visible{outline:2px solid #8cc8ff;outline-offset:-2px}
+.shell-mobile .stage-scroll{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain}
+.shell-mobile.mobile-home .stage-scroll{overflow:hidden}
+.shell-mobile.mobile-home .stage-scroll .wave-home{
+ height:100%;min-height:0;box-sizing:border-box;padding-top:var(--fd-header-h);
+ padding-bottom:var(--fd-dock-space);overflow:hidden;
+}
+.shell-mobile.mobile-home .wave-home:after{background:linear-gradient(180deg,#06070b77,transparent 19% 73%,#06070b77)}
+.shell-mobile.mobile-home .wave-home .wave-settings-trigger{top:calc(var(--fd-header-h) + 3px);right:var(--fd-edge-right)}
+.shell-mobile.mobile-home .wave-center{padding:10px max(16px,var(--fd-safe-right)) 10px max(16px,var(--fd-safe-left))}
+.shell-mobile.mobile-home .wave-title{font-size:clamp(34px,10vw,52px);padding-inline:.13em;line-height:1.13}
+.shell-mobile.mobile-home .wave-title.song-title{font-size:clamp(26px,8vw,42px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.shell-mobile.mobile-home .wave-artist{font-size:clamp(15px,4.2vw,20px)}
+.shell-mobile.mobile-home .pwa-notice{position:absolute;top:var(--fd-header-h);left:0;right:0;z-index:4;margin-inline:var(--fd-edge)}
+.shell-mobile .stage-scroll .content-page{padding-inline:14px;min-height:100%}
+.shell-mobile.mobile-profile .shell-content{padding-bottom:var(--fd-safe-bottom)}
+.shell-mobile .stage-scroll :is(input[type=search],input[type=text],textarea){font-size:16px}
+.shell-mobile .pwa-notice{margin-inline:12px}
+
+/* Tide's exact three-tab frosted capsule with a real rounded-normal field,
+   a moving lens, a bright rim, reflection and blue tint. Native backdrop blur
+   is the live-scene layer; the inert SVG optics add a displaced light field. */
+.shell-mobile .fd-tide-nav{
+ position:absolute;display:flex;isolation:isolate;align-items:stretch;
+ left:var(--fd-edge);right:var(--fd-edge-right);margin:auto;max-width:630px;
+ bottom:var(--fd-nav-offset);height:var(--fd-nav-h);padding:5px;box-sizing:border-box;
+ border-radius:38px;overflow:hidden;
+ background:linear-gradient(145deg,#8fb8ef2f 0%,#25486b44 42%,#081a33a0 100%);
+ border:1px solid #bbdfff35;
+ box-shadow:inset 0 1px 1px #e1f3ff40,inset 0 -1px 2px #8ac8ff22,0 12px 28px #0007;
+ backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);
+ z-index:8;touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.shell-mobile .fd-tide-optics{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.shell-mobile .fd-tide-nav>a{
+ position:relative;z-index:2;min-width:0;min-height:44px;flex:1 1 0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ color:#b6cadd;text-align:center;text-decoration:none;border-radius:30px;
+ font-size:11px;font-weight:600;line-height:1.16;letter-spacing:-.18px;
+ -webkit-tap-highlight-color:transparent;transition:color .17s,transform .24s;
+}
+.shell-mobile .fd-tide-nav>a svg{width:23px;height:23px;flex:none}
+.shell-mobile .fd-tide-nav>a.active{color:#e5f4ff;text-shadow:0 1px 7px #3a90f066;transform:scale(1.02)}
+.shell-mobile .fd-tide-nav>a.active svg{color:#8ac8ff;filter:drop-shadow(0 1px 5px #55b3ff66)}
+.shell-mobile .fd-tide-lens{
+ position:absolute;z-index:1;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/3);border-radius:34px;
+ pointer-events:none;overflow:hidden;isolation:isolate;
+ transform:translate3d(calc(var(--fd-lens-tab)*100%),0,0);
+ transition:transform .34s cubic-bezier(.19,.96,.32,1.08);
+ background:linear-gradient(130deg,#9eeaff36,#68bbff19 54%,#90ceff2e);
+ box-shadow:inset 0 1px 1px #eeffff80,inset 0 -1px 1px #b4e8ff40,inset 1px 0 2px #e3ffff45,0 3px 14px #0002;
+}
+.shell-mobile .fd-tide-nav.dragging .fd-tide-lens{transition:none;background:radial-gradient(ellipse at 30% 0,#e6ffff55,transparent 66%),#81caff2b;box-shadow:inset 0 1px 2px #fff9,inset 0 -1px #aee4ff70,0 3px 24px #48aaff36}
+
+/* One existing footer, transformed via CSS. All controls use the same audio
+   owner and store; no duplicate player or hidden second playback source. */
+.shell.shell-mobile .fd-player{
+ position:absolute;bottom:calc(var(--fd-nav-offset) + var(--fd-nav-h) + 7px);
+ left:var(--fd-edge);right:var(--fd-edge-right);margin:auto;width:auto;max-width:630px;
+ height:var(--fd-mini-h);min-height:var(--fd-mini-h);box-sizing:border-box;
+ grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:minmax(0,1fr)!important;gap:3px!important;
+ padding:5px 8px 12px!important;align-items:center!important;
+ overflow:hidden;z-index:7;border-radius:22px;border:1px solid #c1e1ff2c;
+ background:linear-gradient(135deg,#223d63c9,#102035c9 62%,#12243cb0)!important;
+ backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+ box-shadow:inset 0 1px 1px #ffffff20,inset 0 -1px 1px #8bc6ff18,0 9px 28px #0006;
+}
+.shell.shell-mobile .fd-player:not(.has-track),.shell-mobile.mobile-expanded .fd-player,
+.shell-mobile.mobile-keyboard .fd-player,.shell-mobile.mobile-profile .fd-player,
+.shell-mobile.mobile-expanded .fd-tide-nav,.shell-mobile.mobile-keyboard .fd-tide-nav{display:none!important}
+.shell.shell-mobile .fd-player .fd-song{grid-column:1;grid-row:1;gap:8px;min-width:0}
+.shell.shell-mobile .fd-player .fd-cover{width:44px;height:44px;min-width:44px;padding:0;border-radius:10px}
+.shell.shell-mobile .fd-player .fd-songmeta{min-width:0;flex:1}
+.shell.shell-mobile .fd-player .fd-songmeta b{font-size:13px;font-weight:650;line-height:1.2}
+.shell.shell-mobile .fd-player .fd-songmeta small{font-size:11px;line-height:1.2;color:#b5c8dc;margin-top:3px;letter-spacing:0}
+.shell.shell-mobile .fd-player .fd-songmeta-open{min-height:44px;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+.shell-mobile .fd-songmeta-open :is(b,small){max-width:100%;display:block}
+.shell.shell-mobile .fd-player .fd-pick,.shell.shell-mobile .fd-player .fd-tools{display:none}
+.shell.shell-mobile .fd-player .fd-maincontrols,.shell.shell-mobile .fd-player>div:nth-child(2){display:contents}
+.shell.shell-mobile .fd-player .fd-transport{grid-row:1;grid-column:2;justify-self:end;display:flex;gap:0}
+.shell.shell-mobile .fd-player .fd-transport button{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%}
+.shell.shell-mobile .fd-player .fd-transport button:nth-child(1),.shell.shell-mobile .fd-player .fd-transport button:nth-child(2){display:none}
+.shell.shell-mobile .fd-player .fd-transport button:nth-child(5){order:0}
+.shell.shell-mobile .fd-player .fd-transport button.fd-play{order:1;background:#e8f4ff!important;color:#10243f!important;width:44px;height:44px;min-width:44px}
+.shell.shell-mobile .fd-player .fd-transport button:nth-child(4){order:2}
+.shell.shell-mobile .fd-player .fd-transport button svg{width:20px;height:20px}
+.shell.shell-mobile .fd-player .fd-seek{position:absolute;inset:auto 10px 0;height:13px;margin:0;display:block}
+.shell.shell-mobile .fd-player .fd-seek time{display:none}
+.shell.shell-mobile .fd-player .fd-seek input{width:100%;height:13px;min-height:0;display:block}
+.shell.shell-mobile .fd-player .fd-seek input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,#93c8ff var(--played,0%),#ffffff31 var(--played,0%))}
+.shell.shell-mobile .fd-player .fd-seek input::-webkit-slider-thumb{height:7px;width:7px;margin-top:-2.5px;background:#d8edff}
+.shell.shell-mobile .fd-player .fd-seek input::-moz-range-track{height:2px;background:#ffffff31}
+.shell.shell-mobile .fd-player .fd-seek input::-moz-range-progress{height:2px;background:#93c8ff}
+.shell.shell-mobile .fd-player .fd-seek input::-moz-range-thumb{height:7px;width:7px;background:#d8edff;border:0}
+
+/* Fullscreen uses the existing artwork/lyrics/position, with one large primary
+   Play/Pause and the five requested controls. Repeat and other tools stay in
+   the existing actions menu. */
+.shell-mobile .fd-full.fd-full{position:absolute;inset:0;overflow:hidden}
+.shell-mobile .fd-full .fd-fullbody{
+ height:100%;min-height:0;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:16px;
+ padding:calc(62px + var(--fd-safe-top)) max(20px,var(--fd-safe-right)) calc(20px + var(--fd-safe-bottom)) max(20px,var(--fd-safe-left));
+ overflow:auto;overscroll-behavior:contain;
+}
+.shell-mobile .fd-full .fd-fullbg{filter:blur(52px);opacity:.82}
+.shell-mobile .fd-full .fd-caption{top:calc(25px + var(--fd-safe-top));font-size:11px}
+.shell-mobile .fd-full button.fd-close{top:calc(10px + var(--fd-safe-top));left:max(14px,var(--fd-safe-left));right:auto;background:#09162864;border:1px solid #ffffff15}
+.shell-mobile .fd-full .fd-left{height:100%;min-height:0;display:grid;align-items:center;justify-items:center;overflow:hidden}
+.shell-mobile .fd-full .fd-large{position:static;transform:none;width:min(78vw,100%,40vh);height:auto;max-height:100%;margin:auto;border-radius:18px}
+.shell-mobile .fd-full .fd-lines{height:100%;width:100%;min-height:0;padding:0 2px;mask-image:linear-gradient(transparent,#000 13% 87%,transparent)}
+.shell-mobile .fd-full .fd-lines button{font-size:clamp(20px,6.1vw,29px);line-height:1.3}
+.shell-mobile .fd-full .fd-meta button[aria-label="Лайк"]{display:none}
+.shell-mobile .fd-full .fd-meta h2{font-size:clamp(22px,6.6vw,33px);line-height:1.2;overflow-wrap:anywhere;text-wrap:balance;padding-inline:.06em}
+.shell-mobile .fd-full .fd-artist{font-size:15px;line-height:1.3;min-height:44px}
+.shell-mobile .fd-full .fd-transport{display:flex;gap:clamp(4px,2.4vw,16px);flex-wrap:nowrap;justify-content:center}
+.shell-mobile .fd-full .fd-transport button{width:44px;min-width:44px;height:44px;padding:6px}
+.shell-mobile .fd-full .fd-transport .fd-play{width:64px;height:64px;min-width:64px;box-shadow:0 6px 25px #0003}
+.shell-mobile .fd-full .fd-transport button[aria-label="Повтор"]{display:none}
+.shell-mobile .fd-full .fd-fpextras{display:none}
+.shell-mobile .fd-full .fd-full-seek{margin:8px 0 14px}
+.shell-mobile .fd-full .fd-full-seek input{min-height:32px}
+.shell-mobile :is(.fd-menu,.fd-history,.fd-eq,.fd-queue){
+ position:absolute;left:var(--fd-edge);right:var(--fd-edge-right);bottom:calc(12px + var(--fd-safe-bottom));
+ width:auto;max-width:500px;max-height:calc(var(--fd-viewport-height,100dvh) - 48px - var(--fd-safe-top) - var(--fd-safe-bottom));
+ margin:0 auto;border-radius:24px;padding:14px 16px;background:linear-gradient(145deg,#26394ff7,#101a2cf9);
+ border-color:#c5e1ff29;box-shadow:0 24px 80px #0008,inset 0 1px 1px #dceaff24;
+ overflow:auto;overscroll-behavior:contain;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)
+}
+.shell-mobile :is(.fd-menu,.fd-history,.fd-eq) button{min-height:44px}
+.shell-mobile .fd-menu{display:grid;gap:5px}
+.shell-mobile .fd-menu>button{justify-content:flex-start;padding:11px 9px;min-height:44px}
+.shell-mobile .fd-error{bottom:calc(var(--fd-dock-space) + 4px);width:max-content;max-width:calc(100% - 30px);box-sizing:border-box;font-size:13px;text-align:center}
+.shell-mobile.mobile-profile .fd-error,.shell-mobile.mobile-expanded .fd-error{bottom:calc(18px + var(--fd-safe-bottom))}
+@media(max-width:375px){
+ .shell.shell-mobile .fd-player .fd-transport button:nth-child(4){display:none}
+ .shell.shell-mobile .fd-player .fd-songmeta b{font-size:12px}
+ .shell-mobile .fd-full .fd-transport{gap:2px}
+ .shell-mobile .fd-full .fd-fullbody{padding-inline:max(12px,var(--fd-safe-left)) max(12px,var(--fd-safe-right));gap:10px}
+ .shell-mobile .fd-full .fd-transport .fd-play{width:58px;height:58px;min-width:58px}
+ .shell-mobile .fd-full .fd-meta h2{font-size:clamp(19px,6.4vw,26px)}
+}
+@media(max-height:650px){
+ .shell-mobile .fd-full .fd-fullbody{gap:8px;padding-top:calc(55px + var(--fd-safe-top));padding-bottom:calc(10px + var(--fd-safe-bottom))}
+ .shell-mobile .fd-full .fd-full-seek{margin-block:2px 6px}
+ .shell-mobile .fd-full .fd-large{width:min(68vw,33vh,100%)}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+ .shell.shell-mobile{--fd-header-h:calc(45px + var(--fd-safe-top));--fd-nav-h:54px;--fd-mini-h:58px;--fd-nav-offset:calc(4px + var(--fd-safe-bottom))}
+ .shell-mobile .fd-tide-nav>a{font-size:10px;gap:1px}
+ .shell-mobile .fd-tide-nav>a svg{width:20px;height:20px}
+ .shell-mobile.mobile-home .wave-title{font-size:clamp(25px,6vw,39px)}
+ .shell-mobile.mobile-home .wave-title.song-title{font-size:clamp(22px,4.5vw,36px)}
+ .shell-mobile.mobile-home .wave-artist{font-size:14px;margin-top:3px}
+ .shell-mobile.mobile-home .wave-title{margin-bottom:9px}
+ .shell-mobile.mobile-home .main-listen{padding:9px 20px}
+ .shell-mobile .fd-full .fd-fullbody{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:calc(42px + var(--fd-safe-top)) max(20px,var(--fd-safe-right)) calc(7px + var(--fd-safe-bottom)) max(20px,var(--fd-safe-left))}
+ .shell-mobile .fd-full .fd-caption{top:calc(13px + var(--fd-safe-top))}
+ .shell-mobile .fd-full button.fd-close{top:calc(0px + var(--fd-safe-top))}
+ .shell-mobile .fd-full .fd-large{width:min(34vw,60vh,100%)}
+ .shell-mobile .fd-full .fd-meta h2{font-size:clamp(18px,4vw,26px)}
+ .shell-mobile .fd-full .fd-transport{gap:2px}
+ .shell-mobile .fd-full .fd-transport .fd-play{width:52px;height:52px;min-width:52px}
+}
+@media(prefers-reduced-motion:reduce){
+ .shell-mobile .fd-tide-nav>a,.shell-mobile .fd-tide-lens{transition:none;transform:none}
+ .shell-mobile .fd-tide-lens{transform:translateX(calc(var(--fd-lens-tab)*100%))}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .shell-mobile .fd-tide-nav,.shell-mobile .fd-player{background:#152a44!important}
+}
+
+/* Owner-only quick diagnostics lives beside the mini transport, never on desktop. */
+.fd-player .fd-mobile-player-menu,.fd-mobile-player-actions{display:none!important}
+.fd-player .fd-songmeta-open:disabled{opacity:1}
+.shell.shell-mobile .fd-player:has(.fd-mobile-player-menu){grid-template-columns:minmax(0,1fr) auto 44px!important;gap:0!important}
+.shell.shell-mobile .fd-player .fd-mobile-player-menu{display:inline-flex!important;grid-row:1;grid-column:3;width:44px;min-width:44px;height:44px;padding:0}
+.shell-mobile .fd-mobile-player-actions{display:grid!important}
+@media(max-width:410px){.shell.shell-mobile .fd-player .fd-transport button:nth-child(4){display:none}}
+
+/* The content host already owns side safe areas on non-home pages. */
+.shell-mobile:not(.mobile-home) .fd-mobile-header{padding-inline:14px}
+/* Legacy compact header rules hide generic buttons; keep the modal close usable. */
+.shell-mobile .wave-settings-body>header>button{display:grid;place-items:center}
+/* iPhone PWA field fix: the normal standalone viewport is the large, stable
+   viewport, not WebKit's momentarily shorter visual viewport. Keyboard mode
+   still uses its explicitly measured pixel height. Safe area remains one inset. */
+.shell.shell-mobile.mobile-standalone:not(.mobile-keyboard){
+ --fd-viewport-height:100vh;
+ height:100vh;max-height:100vh;
+}
+@supports(height:100lvh){
+ .shell.shell-mobile.mobile-standalone:not(.mobile-keyboard){
+  --fd-viewport-height:100lvh;
+  height:100lvh;max-height:100lvh;
+ }
+}
+/* Avoid Safari grid auto-margin/percentage sizing interactions: the artwork
+   sits in a single definite-size flex cell and has no offset or auto margin.
+   A non-square real image is fitted, not cropped, in its square art frame. */
+.shell-mobile .fd-full .fd-left{
+ --fd-cover-size:min(78vw,40vh);
+ display:flex;align-items:center;justify-content:center;min-width:0;width:100%;height:100%;
+}
+.shell-mobile .fd-full .fd-left .fd-large{
+ display:grid;place-items:center;position:relative;inset:auto;transform:none;
+ flex:0 0 auto;align-self:center;justify-self:center;margin:0;
+ width:min(var(--fd-cover-size),100%);height:auto;aspect-ratio:1/1;
+ max-width:100%;max-height:100%;min-width:0;min-height:0;
+ background-color:#10213a;background-size:contain;background-position:center center;background-repeat:no-repeat;
+}
+@supports(width:1cqh){
+ .shell-mobile .fd-full .fd-left{container-type:size}
+ .shell-mobile .fd-full .fd-left .fd-large{width:min(var(--fd-cover-size),100cqw,100cqh)}
+}
+@media(max-height:650px){
+ .shell-mobile .fd-full .fd-left{--fd-cover-size:min(68vw,33vh)}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:950px){
+ .shell-mobile .fd-full .fd-left{--fd-cover-size:min(34vw,60vh)}
+}
+.shell.shell-mobile .fd-player .fd-cover{
+ background-position:center center;background-size:cover;background-repeat:no-repeat;
+}
+/* Artist portraits in mobile search need not occupy two huge album columns.
+   Use bounded, circular artist cells, including the honest missing-art icon. */
+.shell.shell-mobile .stage-scroll .search-page .music-tiles.artists{
+ grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:10px;justify-content:start;
+}
+.shell.shell-mobile .stage-scroll .search-page .music-tiles.artists .music-tile{
+ width:100%;max-width:118px;align-items:center;gap:4px;
+}
+.shell.shell-mobile .stage-scroll .search-page .music-tiles.artists .tile-cover{
+ width:100%;max-width:118px;border-radius:50%;
+}
+.shell.shell-mobile .stage-scroll .search-page .music-tiles.artists .music-tile :is(strong,em){
+ max-width:100%;text-align:center;
+}

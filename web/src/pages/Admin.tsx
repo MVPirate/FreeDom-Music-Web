@@ -1,0 +1,21 @@
+import { useQuery } from "@tanstack/react-query";
+import { api } from "../api/client";
+import type { User } from "../types/models";
+type AdminSummary={ready:boolean;database?:boolean;mode:string;build_sha?:string;counts?:{users?:number;tracks?:number;albums?:number;artists?:number;playlists?:number;active_sessions?:number};sources?:{authorized_assets?:number;external_enabled?:boolean;synthetic?:boolean};import_jobs?:Record<string,number>;wave?:{v1?:string;v2?:string};playback?:{prepare_avg_ms?:number|null;client_prepare_avg_ms?:number|null;start_avg_ms?:number|null;start_samples?:number;errors?:number};connect_enabled?:boolean;process_rss_bytes?:number;process_cpu_percent?:number;disk_available_bytes?:number};
+const num=(n:number|undefined)=>typeof n==="number"&&Number.isFinite(n)?n.toLocaleString("ru-RU"):"—";
+const ms=(n:number|null|undefined)=>typeof n==="number"&&Number.isFinite(n)?n.toLocaleString("ru-RU",{maximumFractionDigits:1})+" мс":"Нет измерений";
+const mb=(n:number|undefined)=>typeof n==="number"&&Number.isFinite(n)?(n/1048576).toLocaleString("ru-RU",{maximumFractionDigits:1})+" МБ":"—";
+const metrics=(labels:[string,number|undefined][])=>labels.map(([label,value])=><article key={label}><strong>{num(value)}</strong><small>{label}</small></article>);
+export function Admin({u}:{u:User}){
+ const allowed=u.rights.admin===true;
+ const q=useQuery({queryKey:["data","admin-summary",u.id],queryFn:({signal})=>api<AdminSummary>("admin/status",undefined,undefined,undefined,signal),enabled:allowed,retry:false,refetchInterval:allowed?30000:false,refetchIntervalInBackground:false});
+ if(!allowed)return <section className="content-page"><h2>Нет доступа</h2><p>Этот раздел доступен только владельцу стенда.</p></section>;
+ const d=q.data;
+ return <section className="content-page admin-page"><h1>Диагностика</h1><p className="subtle">Закрытая агрегированная статистика веб-стенда.</p>{q.isPending?<p role="status">Загрузка…</p>:q.isError?<p role="alert">{q.error.message==="403"?"Нет административного доступа.":"Диагностика временно недоступна."}</p>:d&&<>
+ <div className="profile-section"><h3>Состояние службы</h3><div className="admin-status"><span>Веб-служба: {d.ready?"Готова":"Недоступна"}</span><span>База данных: {d.database===true?"Доступна":d.database===false?"Недоступна":"Не проверена"}</span><span>Режим: {d.mode==="staging"?"Закрытый стенд":d.mode==="preview"?"Локальный preview":d.mode==="local"?"Локальный каталог":"Изолированный режим"}</span>{d.build_sha&&<span>Версия: {d.build_sha.slice(0,12)}</span>}</div><button className="music-action" disabled={q.isFetching} onClick={()=>void q.refetch()}>Обновить</button></div>
+ <div className="profile-section"><h3>Каталог и аккаунты</h3><div className="profile-stats-grid">{metrics([["Пользователи",d.counts?.users],["Активные сессии",d.counts?.active_sessions],["Треки",d.counts?.tracks],["Альбомы",d.counts?.albums],["Исполнители",d.counts?.artists],["Плейлисты",d.counts?.playlists]])}</div></div>
+ <div className="profile-section"><h3>Музыкальные источники</h3><p>Разрешённые аудио: {num(d.sources?.authorized_assets)}</p><p>Внешние источники: {d.sources?.external_enabled?"Включены":"Выключены"}</p>{d.sources?.synthetic&&<p className="subtle">Используются синтетические данные.</p>}<p>Среднее время prepare: {ms(d.playback?.prepare_avg_ms)}</p><p>Подготовка клиента: {ms(d.playback?.client_prepare_avg_ms)}</p><p>Среднее время старта: {ms(d.playback?.start_avg_ms)} · Замеров: {num(d.playback?.start_samples)}</p><p>Ошибки: {num(d.playback?.errors)}</p></div>
+ <div className="profile-section"><h3>Рекомендации и импорт</h3><p>Обычная Волна: {d.wave?.v1==="enabled"?"Включена":"Статус не подтверждён"}</p><p>Волна 2.0: {d.wave?.v2==="closed"?"Закрыта":"Статус не подтверждён"}</p><p>Connect: {d.connect_enabled?"Включён":"Выключен"}</p><p>В очереди: {num(d.import_jobs?.queued)} · В работе: {num(d.import_jobs?.running)} · Завершено: {num(d.import_jobs?.completed)} · Ошибки: {num(d.import_jobs?.error)}</p></div>
+ <div className="profile-section"><h3>Ресурсы</h3><p>Память процесса: {mb(d.process_rss_bytes)}</p><p>CPU: {typeof d.process_cpu_percent==="number"?d.process_cpu_percent.toLocaleString("ru-RU",{maximumFractionDigits:1})+"%":"—"}</p><p>Свободное место: {mb(d.disk_available_bytes)}</p></div>
+ </>}</section>
+}

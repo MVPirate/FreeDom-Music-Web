@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {initialLibraryPrefs,LIBRARY_UI_VERSION} from '../src/api/libraryPrefs.ts';
+const owner={owner:true,staging:true};
+test('owner Home first launch defaults to likes, recent',()=>assert.deepEqual(initialLibraryPrefs(null,owner),{version:LIBRARY_UI_VERSION,cat:'likes',query:'',sort:'recent'}));
+test('legacy owner tracks memory migrates once and clears stale filters',()=>assert.deepEqual(initialLibraryPrefs({cat:'tracks',sort:'title',query:'old track'},owner),{version:LIBRARY_UI_VERSION,cat:'likes',query:'',sort:'recent'}));
+test('explicit tracks selection retained after migration',()=>assert.deepEqual(initialLibraryPrefs({version:LIBRARY_UI_VERSION,cat:'tracks',sort:'artist',query:'song'},owner),{version:LIBRARY_UI_VERSION,cat:'tracks',query:'song',sort:'artist'}));
+test('other prior categories retained',()=>assert.equal(initialLibraryPrefs({cat:'albums'},owner).cat,'albums'));
+test('normal user default remains tracks',()=>assert.equal(initialLibraryPrefs({}, {owner:false,staging:true}).cat,'tracks'));
+test('invalid category or preview-only category in staging falls back safely',()=>assert.equal(initialLibraryPrefs({cat:'local'},owner).cat,'likes'));
+test('preview admin behaves as owner for browser QA',()=>assert.equal(initialLibraryPrefs({cat:'tracks'}, {owner:true,staging:false}).cat,'likes'));

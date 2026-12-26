@@ -1,0 +1,21 @@
+[Unit]
+Description=Initialize dedicated FreeDom web staging database explicitly
+ConditionPathExists=/etc/freedom-web/staging.env
+
+[Service]
+Type=oneshot
+User=freedom-web
+Group=freedom-web
+WorkingDirectory=/opt/freedom-web/current
+EnvironmentFile=/etc/freedom-web/staging.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/freedom-web/current/venv/bin/python -m web_stage.staging init-db
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/freedom-web
+UMask=0077
+MemoryMax=768M
+CPUQuota=100%
+TasksMax=64

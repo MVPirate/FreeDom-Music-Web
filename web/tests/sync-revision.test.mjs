@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {changedScopes,normalizeScopes} from '../src/api/syncRevision.ts';
+const base={revision:"7",library_revision:"3",history_revision:"2",account_revision:"2",premium_active:true,premium_until:"2027-01-01"};
+test('initial revision invalidates all once to avoid startup races',()=>assert.deepEqual(changedScopes(undefined,base),["library","history","account"]));
+test('same revision produces no refresh',()=>assert.deepEqual(changedScopes(base,{...base}),[]));
+test('progress event affects history only',()=>assert.deepEqual(changedScopes(base,{...base,revision:"8",history_revision:"3"}),["history"]));
+test('playlist edits affect library only',()=>assert.deepEqual(changedScopes(base,{...base,revision:"8",library_revision:"4"}),["library"]));
+test('premium expiry checked even without revision changes',()=>assert.deepEqual(changedScopes(base,{...base,premium_active:false}),["account"]));
+test('parallel changes preserve both scopes',()=>assert.deepEqual(changedScopes(base,{...base,revision:"9",library_revision:"4",account_revision:"3"}),["library","account"]));
+test('old server falls back to generic revision',()=>assert.deepEqual(changedScopes({revision:"7"},{revision:"8"}),["library","history","account"]));
+test('mixed version response conservatively falls back to all',()=>assert.deepEqual(changedScopes(base,{revision:"8"}),["library","history","account"]));
+test('legacy event without scopes remains compatible',()=>assert.deepEqual(normalizeScopes(undefined),["library","history","account"]));
+test('unrecognized scopes do not cause unrelated refetch',()=>assert.deepEqual(normalizeScopes(["history","unknown"]),["history"]));

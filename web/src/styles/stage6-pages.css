@@ -1,0 +1,101 @@
+/* Stage 6 mobile content pages. The existing desktop layout is intentionally unchanged. */
+@media(max-width:740px), (max-height:500px) and (orientation:landscape) and (max-width:950px) {
+ .shell.shell-mobile .stage-scroll .content-page {padding: 14px max(16px,var(--fd-safe-right)) 22px max(16px,var(--fd-safe-left)); min-width:0; max-width:100%; overflow-wrap:anywhere}
+ .shell.shell-mobile .stage-scroll .music-page {background:linear-gradient(180deg,#0f1b3218,transparent 380px)}
+ .shell.shell-mobile .stage-scroll .music-page h1,.shell.shell-mobile .stage-scroll .account-page h1 {font-size:clamp(28px,7vw,38px);font-weight:680;letter-spacing:-.03em;line-height:1.16; margin:4px 0 16px}
+ .shell.shell-mobile .stage-scroll .music-page h2 {font-size:clamp(19px,5vw,25px);line-height:1.25;margin:18px 0 10px}
+ .shell.shell-mobile .stage-scroll .music-tabs {gap:8px;margin:12px 0 18px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;scroll-padding-inline:6px;min-height:44px}
+ .shell.shell-mobile .stage-scroll .music-tabs button {font-size:14px;min-height:44px;min-width:44px;padding:8px 15px;flex-shrink:0;background:#ffffff0b;border:1px solid #ffffff0f;color:#b9c9de;box-shadow:inset 0 1px 0 #ffffff0b}
+ .shell.shell-mobile .stage-scroll .music-tabs button.selected {background:#428bf42b;border-color:#76affe8c;color:#b4d7ff;font-weight:650;box-shadow:inset 0 1px 1px #bde8ff22}
+ .mobile-search-form {display:flex;align-items:center;gap:12px;min-width:0;min-height:50px;padding:0 12px 0 14px;border:1px solid #ffffff20;background:linear-gradient(155deg,#d9eaff12,#1b2e4610);box-shadow:inset 0 1px 0 #dae9ff24;border-radius:20px;color:#aabdde}
+ .mobile-search-form svg {flex:none}
+ .mobile-search-form input {min-width:0;flex:1;min-height:48px;padding:0;border:0;background:none;color:#f3f6fe;outline:none;font-size:16px;appearance:none;-webkit-appearance:none}
+ .mobile-search-form input::-webkit-search-cancel-button,.favorite-search input::-webkit-search-cancel-button {display:none}
+ .mobile-search-form:focus-within {border-color:#86bfff;box-shadow:0 0 0 2px #76adff20}
+ .mobile-search-form button {display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;color:#c5d6e9}
+ .recent-searches {margin:14px 0}
+ .recent-searches header {display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;height:auto;padding:0}
+ .shell.shell-mobile .stage-scroll .recent-searches header h2 {font-size:16px;margin:0;color:#c7d7e9}
+ .recent-searches header button {display:inline-flex;align-items:center;justify-content:center;min-width:44px;font-size:13px;color:#96c5ff;min-height:44px;padding:8px}
+ .recent-searches>button {display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:9px 5px;text-align:left;border-bottom:1px solid #ffffff0d}
+ .recent-searches>button span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .recent-searches>button svg {color:#a7bbd9;flex:none}
+ .mobile-library-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px}
+ .shell.shell-mobile .stage-scroll .mobile-library-heading h2 {margin:6px 0;font-size:22px}
+ .mobile-library-actions {display:flex;gap:6px;flex-wrap:wrap}
+ .mobile-library-actions .music-action {min-height:44px;font-size:12px;padding:8px 10px}
+ .shell.shell-mobile .stage-scroll .collection-bar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+ .shell.shell-mobile .stage-scroll .collection-bar>input,.shell.shell-mobile .stage-scroll .collection-bar>select,.shell.shell-mobile .stage-scroll .collection-bar>.favorite-search {grid-column:1/-1}
+ .shell.shell-mobile .stage-scroll .collection-bar>input,.shell.shell-mobile .stage-scroll .collection-bar>select {font-size:16px;padding:9px 12px;min-width:0;min-height:44px;border-radius:14px;background:#ffffff0b}
+ .shell.shell-mobile .stage-scroll .collection-bar .music-action {justify-content:center;min-width:0;white-space:normal;font-size:13px}
+ .shell.shell-mobile .stage-scroll .favorite-library .favorite-toolbar {grid-template-columns:minmax(0,1fr);margin:10px 0 12px}
+ .shell.shell-mobile .stage-scroll .favorite-row {min-height:74px;gap:4px;padding-right:0}
+ .shell.shell-mobile .stage-scroll .favorite-play {grid-template-columns:52px minmax(0,1fr);min-width:0;gap:11px;padding-left:1px}
+ .shell.shell-mobile .stage-scroll .favorite-track-copy strong {font-size:16px;letter-spacing:0;line-height:1.4;padding-right:1px}
+ .shell.shell-mobile .stage-scroll .favorite-track-copy>span {font-size:14px;letter-spacing:0}
+ .shell.shell-mobile .stage-scroll .favorite-list {contain:layout style}
+ .shell.shell-mobile .stage-scroll .selection-bar {margin:8px 0;gap:6px;flex-wrap:wrap}
+ .shell.shell-mobile .stage-scroll .music-tiles,.shell.shell-mobile .stage-scroll .music-tiles.albums {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:auto;gap:14px;overflow:visible}
+ .shell.shell-mobile .stage-scroll .music-tile {min-width:0;gap:6px}
+ .shell.shell-mobile .stage-scroll .music-tile strong,.shell.shell-mobile .stage-scroll .music-tile em {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35;padding-right:1px}
+ .shell.shell-mobile .stage-scroll .tile-cover {border-radius:16px;overflow:hidden}
+ .shell.shell-mobile .stage-scroll .detail-banner {flex-direction:column;align-items:center;gap:16px;text-align:center;padding:18px 12px;margin:8px 0 18px;border:1px solid #c0dcff13;background:radial-gradient(ellipse at 30% 0%,#28497480,#0e17278c 74%);border-radius:22px}
+ .shell.shell-mobile .stage-scroll .detail-cover {width:min(48vw,216px);aspect-ratio:1;border-radius:18px}
+ .shell.shell-mobile .stage-scroll .detail-banner>div {width:100%;min-width:0}
+ .shell.shell-mobile .stage-scroll .detail-actions {display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+ .shell.shell-mobile .stage-scroll .detail-actions button {max-width:100%;white-space:normal}
+ .shell.shell-mobile .stage-scroll .music-detail-page .back-link {display:none}
+ .shell.shell-mobile .stage-scroll .account-page .person {padding:16px 0;gap:14px;align-items:center}
+ .shell.shell-mobile .stage-scroll .account-page .person .avatar {width:64px;height:64px}
+ .shell.shell-mobile .stage-scroll .account-page .person>div {min-width:0;flex:1}
+ .shell.shell-mobile .stage-scroll .account-page .person h1 {margin:0 0 5px;font-size:clamp(22px,6vw,32px)}
+ .shell.shell-mobile .stage-scroll .account-page .plan {border-radius:20px;background:linear-gradient(140deg,#2c508b45,#111e35);border:1px solid #91bfff26}
+ .shell.shell-mobile .stage-scroll .account-page .profile-section {padding:16px 0;margin:16px 0}
+ .shell.shell-mobile .stage-scroll .account-page .line {min-height:44px;align-items:center;justify-content:space-between;gap:10px}
+ .shell.shell-mobile .stage-scroll .account-page .line input {min-width:18px;min-height:18px}
+ .shell.shell-mobile .stage-scroll .account-page .profile-stats-grid article {padding:12px}
+ .shell.shell-mobile .stage-scroll .account-page .logout {min-height:44px}
+ .music-dialog.music-dialog.favorite-sheet {position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:calc(100dvh - var(--fd-safe-top) - 12px);border-radius:28px 28px 0 0;padding:0 max(0px,var(--fd-safe-right)) var(--fd-safe-bottom) max(0px,var(--fd-safe-left));background:linear-gradient(158deg,#202c40fa,#101827f8 70%);border:1px solid #b8d5ff38;border-bottom:0;box-shadow:0 -16px 54px #0007,inset 0 1px 0 #ddeaff24}
+ .music-dialog.favorite-sheet .dialog-frame {max-height:calc(100dvh - var(--fd-safe-top) - var(--fd-safe-bottom) - 14px)}
+ .music-dialog.favorite-sheet .dialog-frame::before {content:"";display:block;width:40px;height:4px;flex:none;border-radius:4px;margin:10px auto 0;background:#9cb0c4}
+ .music-dialog.favorite-sheet .dialog-frame>header {min-height:48px;padding:4px 16px 8px}
+ .music-dialog.favorite-sheet .dialog-frame>header h2 {font-size:14px;color:#c2d4eb}
+ .music-dialog.favorite-sheet .dialog-body {padding:12px 16px 18px;overscroll-behavior:contain}
+ .music-dialog.favorite-sheet .favorite-menu-actions button,.music-dialog.favorite-sheet .favorite-menu-actions a {min-height:48px}
+ .music-dialog.favorite-sheet .favorite-quick-actions button>span {background:linear-gradient(140deg,#42618b6e,#29354a);border:1px solid #c2dcff2c;box-shadow:inset 0 1px 1px #dcefff29}
+ .music-dialog .music-form input:not([type=checkbox],[type=file]),.music-dialog .music-form select,.music-dialog .music-form textarea {font-size:16px}
+ .music-dialog .music-form textarea {resize:none;height:96px;max-height:26dvh;overflow-y:auto;overscroll-behavior:contain}
+ .music-dialog .import-preview-list {max-height:28dvh;overflow-y:auto;overscroll-behavior:contain}
+ .music-dialog .dialog-frame>header>button {display:grid;place-items:center;flex:none;min-width:44px;min-height:44px}
+ .music-dialog .dialog-body {overscroll-behavior:contain}
+ .shell.shell-mobile .music-dialog:not(.favorite-sheet) {max-height:calc(var(--fd-viewport-height,100dvh) - 24px - var(--fd-safe-top) - var(--fd-safe-bottom))}
+ .shell.shell-mobile .music-dialog:not(.favorite-sheet) .dialog-frame {max-height:calc(var(--fd-viewport-height,100dvh) - 26px - var(--fd-safe-top) - var(--fd-safe-bottom))}
+ .shell.shell-mobile.mobile-keyboard .music-dialog:not(.favorite-sheet) {position:fixed;inset:auto 0 auto;top:max(8px,var(--fd-safe-top));margin:0 auto}
+
+}
+@media(min-width:520px) and (max-width:740px), (min-width:520px) and (max-height:500px) and (orientation:landscape) and (max-width:950px) {
+ .shell.shell-mobile .stage-scroll .music-tiles,.shell.shell-mobile .stage-scroll .music-tiles.albums {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:360px) {
+ .shell.shell-mobile .stage-scroll .content-page {padding-inline:max(12px,var(--fd-safe-left)) max(12px,var(--fd-safe-right))}
+ .shell.shell-mobile .stage-scroll .favorite-play {gap:9px}
+ .shell.shell-mobile .stage-scroll .favorite-track-copy strong {font-size:15px}
+ .shell.shell-mobile .stage-scroll .favorite-track-copy>span {font-size:13px}
+}
+
+@supports(content-visibility:auto) {
+ @media(max-width:740px), (max-height:500px) and (orientation:landscape) and (max-width:950px) {
+  .shell.shell-mobile .stage-scroll .favorite-row {content-visibility:auto;contain-intrinsic-size:auto 74px}
+ }
+}
+
+/* Stage 7A read-only metadata result, not a playable track. */
+.metadata-search-row{cursor:default;grid-template-columns:52px minmax(0,1fr) auto!important;gap:12px;padding:8px 10px}.metadata-search-row .metadata-cover{display:grid;place-items:center}.metadata-search-row .album-art{width:44px;height:44px}.metadata-search-row .music-row-text,.metadata-search-row .favorite-track-copy{min-width:0;display:grid;gap:3px}.metadata-search-row strong,.metadata-search-row .music-row-text>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.metadata-search-row small{color:var(--text-secondary,#a7adbc);font-size:11px;letter-spacing:normal;white-space:normal;text-transform:none}.metadata-search-row time{font-size:12px;opacity:.7}.metadata-search-row.favorite-row{display:grid;grid-template-columns:48px minmax(0,1fr) auto!important}
+
+.metadata-search-row .provider-action{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #609aff66;background:#236bea38;color:#94c5ff;font-size:21px;text-decoration:none;cursor:pointer}
+.provider-dialog{position:fixed;inset:0;margin:auto;width:min(440px,92vw);box-sizing:border-box;padding:16px;border:1px solid #749ae755;background:#0c162b;color:white;border-radius:20px;box-shadow:0 12px 60px #0008}
+.provider-dialog::backdrop{background:#020817bd}
+.provider-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.provider-dialog header button{display:grid;place-items:center;background:none;color:white;border:0;cursor:pointer;min-width:40px;height:40px}
+.provider-dialog iframe{display:block;width:100%;height:166px;border:none;border-radius:10px;margin:12px 0}
+.provider-dialog a{color:#94c5ff;font-size:14px}

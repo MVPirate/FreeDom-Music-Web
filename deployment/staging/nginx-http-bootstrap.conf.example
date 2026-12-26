@@ -1,0 +1,8 @@
+# Temporary standalone virtual host ONLY for new hostname.
+server {
+    listen 80;
+    server_name HOSTNAME;
+    access_log off;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/html; }
+    location / { return 503; }
+}

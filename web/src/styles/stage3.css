@@ -1,0 +1,61 @@
+/* Stage 3 screens: retain stage 2 palette, layout and player. */
+.music-page{min-width:0}
+.collection-bar,.detail-actions,.selection-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 20px}
+.collection-bar input,.collection-bar select,.music-form input:not([type="file"]),.music-form select,.music-form textarea{min-width:0;border:1px solid #ffffff1a;border-radius:12px;background:#151921;color:#eef3ff;padding:11px 13px;font:inherit}
+.collection-bar input{flex:1;min-width:120px}
+.collection-bar select{max-width:100%}
+.music-action{display:inline-flex;align-items:center;gap:6px;border-radius:22px;border:1px solid #ffffff18;background:#ffffff0b;padding:10px 14px;white-space:normal;text-align:center}
+.music-action:hover,.music-action:focus-visible{background:#ffffff19}
+.music-row{position:relative;min-width:0;gap:10px}
+.track-check{flex:0 0 auto;accent-color:#6caaff}
+.track-index{font-variant-numeric:tabular-nums;color:#a8afbf;min-width:16px;text-align:right}
+.track-play{position:relative;padding:0;display:grid;place-items:center;flex:0 0 auto}
+.track-play .album-art{display:grid;place-items:center;width:44px;height:44px;overflow:hidden;border-radius:8px;background:#172031;color:#9ebbef}
+.album-art img,.tile-cover img,.detail-cover img{width:100%;height:100%;display:block;object-fit:cover}
+.track-play-icon{position:absolute;background:#111b2ac9;color:#fff;border-radius:50%;box-sizing:content-box;padding:5px;opacity:0}
+.track-play:hover .track-play-icon,.track-play:focus-visible .track-play-icon,.active-track .track-play-icon{opacity:1}
+.music-row-text{flex:1;min-width:0}
+.music-row-text .title-button{color:inherit;text-align:left;display:block;padding:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px}
+.music-row.active-track .title-button{color:#76b3ff}
+.artist-link,.album-link{font-size:13px;color:#aab8cf;text-decoration:none}
+.artist-link:hover,.album-link:hover{color:#75afff;text-decoration:underline}
+.music-row-text .artist-link,.music-row-text .album-link{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline}
+.music-row time{flex:none}
+.track-actions{position:absolute;z-index:10;right:4px;top:100%;display:grid;gap:3px;padding:8px;background:#151a26;border:1px solid #ffffff20;border-radius:12px;box-shadow:0 10px 40px #0008;min-width:180px;max-width:calc(100% - 8px)}
+.track-actions button{display:flex;align-items:center;gap:8px;text-align:left;padding:9px 10px;border-radius:8px;font-size:13px}
+.track-actions button:hover{background:#ffffff15}
+.track-actions button:disabled,.music-action:disabled{opacity:.5}
+.music-row .fav.dislike{padding:7px}
+.music-dialog{width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 26px);padding:0;border:1px solid #ffffff20;border-radius:20px;background:#121721;color:#f5f7ff;overflow:hidden;box-shadow:0 20px 70px #0009}
+.music-dialog::backdrop{background:#0009;backdrop-filter:blur(8px)}
+.dialog-frame{display:flex;flex-direction:column;max-height:calc(100dvh - 28px);min-height:0}
+.music-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #ffffff12;flex:none}
+.music-dialog h2{margin:0;font-size:20px;overflow-wrap:anywhere}
+.dialog-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 18px}
+.music-form{display:grid;gap:12px}
+.music-form label{display:grid;gap:6px;font-size:14px;color:#bdc7d7}
+.music-form textarea{min-height:80px;resize:vertical;max-height:26vh}
+.music-form .cover-picker{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px}
+.cover-picker .album-art,.playlist-choice .album-art,.import-summary .album-art{width:48px;height:48px;background:#1a2539;display:grid;place-items:center;border-radius:9px;overflow:hidden;flex:none}
+.cover-picker input{grid-column:1/-1;width:100%;max-width:100%}
+.playlist-choice{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:7px;margin:6px 0}
+.playlist-choice span:last-child{min-width:0;overflow-wrap:anywhere}
+.import-summary{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.import-status{margin:26px 0;max-width:1120px}
+.import-job{padding:12px;border-bottom:1px solid #ffffff12}
+.import-job progress{display:block;width:100%;margin:8px 0;accent-color:#3686ff;height:5px}
+.import-job p,.import-job button{font-size:13px}
+.file-drop{padding:18px;border:1px dashed #7baaff65;border-radius:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;text-align:center}
+.file-drop button{display:flex;align-items:center;gap:7px;background:#ffffff0d;border-radius:12px;padding:10px}
+.file-drop span{width:100%;color:#a7b3c9;font-size:13px}
+.local-selection{max-height:26vh;overflow:auto;padding:0;list-style:none}
+.local-selection li{overflow-wrap:anywhere;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0;border-bottom:1px solid #ffffff0f;font-size:13px}
+.detail-cover{overflow:hidden;display:grid;place-items:center;flex:none}
+.detail-banner>div{min-width:0}
+.detail-actions .main-listen{margin:0}
+.load-more{margin:16px 0}
+.music-tabs button:focus-visible,.music-page button:focus-visible,.music-dialog button:focus-visible,.music-dialog input:focus-visible{outline:2px solid #7dbeff;outline-offset:2px}
+@media(max-width:740px){.music-row{gap:4px;padding:3px 0}.track-play .album-art{width:33px;height:33px}.music-row button{padding:4px}.track-play-icon{padding:3px;width:13px;height:13px}.music-row .fav,.music-row .fav.dislike{padding:3px}.music-row .fav svg{width:16px}.music-row-text .title-button{font-size:13px}.music-row-text .artist-link,.music-row-text .album-link{font-size:11px}.track-check{width:12px;height:12px;margin:0}.track-index{font-size:11px;min-width:10px}.music-row time{min-width:20px;font-size:10px}.detail-actions{justify-content:center}.collection-bar{gap:5px}.collection-bar input,.collection-bar select{padding:9px;font-size:12px}.music-action{padding:8px 10px;font-size:12px}.collection-bar .music-action svg{width:14px}.music-row-text .album-link{display:none}.dialog-body{padding:12px}.detail-banner{padding:18px}.music-row-text{min-width:30px}}
+@media(max-width:390px){.music-row time{display:none}.music-row .fav.dislike svg{width:14px}.music-row .fav svg{width:14px}.music-row button svg{max-width:16px}.track-play .album-art{width:29px;height:29px}.music-row-text .artist-link{font-size:10px}.music-row .track-check{width:11px}.track-actions button{font-size:12px}}
+.cover-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));width:100%;height:100%;overflow:hidden;gap:1px}.cover-collage.single{grid-template-columns:1fr;grid-template-rows:1fr}.cover-collage img{width:100%;height:100%;min-height:0;object-fit:cover}
+.choose-tracks{max-height:42dvh;overflow:auto;overscroll-behavior:contain}.choose-tracks .playlist-choice strong,.choose-tracks .playlist-choice small{display:block;overflow-wrap:anywhere}.local-meta{display:block;color:#aab8cf;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
